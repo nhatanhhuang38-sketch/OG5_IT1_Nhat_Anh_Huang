@@ -1,33 +1,38 @@
+
 package Suchalgorithmus;
 
 public class BinaereSuche {
 
-public static long binSuch (long[] liste, long gesucht) {
-	
-	long links = 0;
-	long rechts = liste.length -1;
-	while (links <= rechts) {
+    private static long vergleiche = 0;
 
-        long mitte = (links + rechts) / 2;
+    public static void binSuch(long[] liste, long gesucht) {
 
-        System.out.println("Links: " + links
-                + " Rechts: " + rechts
-                + " Mitte: " + mitte);
+        vergleiche = 0;
 
-        if (liste[(int) mitte] == gesucht) {
-            return mitte;
+        int links = 0;
+        int rechts = liste.length - 1;
+
+        while (links <= rechts) {
+
+            int mitte = (links + rechts) / 2;
+
+            vergleiche++;
+
+            if (liste[mitte] == gesucht) {
+                return;
+            }
+
+            vergleiche++;
+
+            if (liste[mitte] < gesucht) {
+                links = mitte + 1;
+            } else {
+                rechts = mitte - 1;
+            }
         }
-
-        else if (liste[(int) mitte] < gesucht) {
-            links = mitte + 1;
-        }
-
-        else {
-            rechts = mitte - 1;
-}
-      
     }
-	  return -1;
-	}
-}
 
+    public static long getVergleiche() {
+        return vergleiche;
+    }
+}
