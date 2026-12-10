@@ -20,7 +20,17 @@ public class Fibonacci{
    */
   long fiboRekursiv(int n){
       //vorl�ufig:
-      return 0;
+	  if(n==0) {
+      return 0; 
+	  }
+	  if(n==1) {
+	  return 1;
+	  }
+	  else {
+		  return fiboRekursiv(n-1) + fiboRekursiv(n-2);
+	  }
+	  
+	  
   }//fiboRekursiv
 
   /**
